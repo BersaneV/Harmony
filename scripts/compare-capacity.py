@@ -98,12 +98,13 @@ def compare(paths):
         raise ValueError("Two distinct bitrate budgets required")
     def identity(run):
         return (run["browser"]["product"], run["media_source"], run["browser_mode"],
+                run["audio_graph_mode"], run["video_codec_preference"],
                 {k: v for k, v in run["sources"].items() if k.endswith("_sha256")},
                 {k: v for k, v in run["requested"].items() if k != "bitrate_per_viewer"})
     if identity(studies[0][1]) != identity(studies[1][1]):
         raise ValueError("Different client, server, browser, source or test settings")
-    browser, media, mode, sources, requested = identity(studies[0][1])
-    return dict(browser=browser, media=media, mode=mode, sources=sources,
+    browser, media, mode, audio_mode, codec, sources, requested = identity(studies[0][1])
+    return dict(browser=browser, media=media, mode=mode, audio_mode=audio_mode, codec=codec, sources=sources,
                 requested=requested, runs=[row for row, _ in studies])
 
 
@@ -116,7 +117,8 @@ if __name__ == "__main__":
         if len(paths) == 1:
             row, run = reduce_run(paths[0])
             result = dict(browser=run["browser"]["product"], media=run["media_source"],
-                          requested=run["requested"], runs=[row])
+                          requested=run["requested"], audio_mode=run["audio_graph_mode"],
+                          codec=run["video_codec_preference"], runs=[row])
         else:
             result = compare(paths)
     except (KeyError, ValueError, OSError) as problem:

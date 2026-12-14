@@ -13,6 +13,8 @@
     "maximum_audio_concealment_ratio": 0.02,
     "minimum_audio_rms": 0.03
   },
+  "audio_mode": "native-capture-with-analysis-context",
+  "codec": "default",
   "runs": [
     {
       "status": "PASS",

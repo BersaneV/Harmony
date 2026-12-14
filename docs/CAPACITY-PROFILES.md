@@ -69,3 +69,7 @@ The measured aggregate upload is below the sum of seven nominal encoder ceilings
 | 25 Mb/s | 0.0% | 0.0% |
 
 Values in this last table are a queue model only. They are not measured WAN loss. The Windows evidence includes separate measurements for 720p, 1080p and 1440p.
+
+### Control for the sender clock
+
+Repeat both WebAudio trials with `HARMONY_CAPACITY_AUDIO_MODE=split` before each launcher command to isolate the generated-source context from the analysis context. Run pairs separately. The comparison tool rejects pairs with mismatched audio graphs or codec preferences. Comparing the two separate summaries is a diagnostic, not a controlled proof of a device issue.

@@ -42,6 +42,7 @@ class CapacityProfileTests(unittest.TestCase):
         def experiment(cap, digest):
             return ({"cap_mbps": cap}, {"browser": {"product": "Chrome"},
                     "media_source": "canvas", "browser_mode": "processes",
+                    "audio_graph_mode": "shared", "video_codec_preference": "default",
                     "sources": {"engine_sha256": digest},
                     "requested": {"bitrate_per_viewer": cap * 1000000}})
         with patch.dict(compare["compare"].__globals__, {
@@ -49,6 +50,21 @@ class CapacityProfileTests(unittest.TestCase):
         }):
             with self.assertRaisesRegex(ValueError, "Different client"):
                 compare["compare"]([1, 4])
+
+    def test_audio_and_codec_must_match(self):
+        for setting in ("audio_graph_mode", "video_codec_preference"):
+            def sample(cap):
+                run = {"browser": {"product": "Chrome"}, "media_source": "canvas",
+                       "browser_mode": "processes", "audio_graph_mode": "shared",
+                       "video_codec_preference": "default", "sources": {"engine_sha256": "abc"},
+                       "requested": {"bitrate_per_viewer": cap * 1000000}}
+                if cap == 4:
+                    run[setting] = "different"
+                return {"cap_mbps": cap}, run
+
+            with patch.dict(compare["compare"].__globals__, {"reduce_run": sample}):
+                with self.assertRaisesRegex(ValueError, "Different client"):
+                    compare["compare"]([1, 4])
 
     def test_display_margin_uses_unrounded_values_without_logging_raw_peers(self):
         report = {

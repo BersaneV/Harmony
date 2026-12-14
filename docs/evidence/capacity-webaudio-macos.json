@@ -2,6 +2,8 @@
   "browser": "Chrome/158.0.8127.109",
   "media": "webaudio-canvas",
   "mode": "processes",
+  "audio_mode": "shared",
+  "codec": "default",
   "sources": {
     "engine_sha256": "e8e1170178e4c8f3a56f8cbdd302b2cf9f97ea08011a04b4f2cf9085431d6c48",
     "api_sha256": "1da2b726769f17a1217f713eb8c0e7d09810d8fe09e5e5ca313adbcb159cd83d",
