@@ -1,5 +1,11 @@
 # Harmony
 
+| Sender | Viewer |
+|---|---|
+| ![Harmony 0.4.2 · VM 1](docs/evidence/client-0.png) | ![Harmony 0.4.2 · VM 8](docs/evidence/client-7.png) |
+
+[Harmony 0.4.2 · WebRTC · 8 VMs · 720p](docs/EXE-WAN-0.4.2.md) · [Screen relay tests](apps/desktop/src/lib/screen-relay.test.ts)
+
 [Português](README.md) · [Windows preview](https://github.com/BersaneV/Harmony/releases/tag/v0.4.13) · [Self-hosting](docs/OPERATIONS.md)
 
 A community chat and calling app with a Tauri 2 desktop client, React, TypeScript, a Rust server and SQLite. Use text channels, direct messages, voice, video and screen sharing. The server handles membership, permissions, message history and signalling. WebRTC carries peer media. LiveKit is optional.

@@ -1,5 +1,11 @@
 # Harmony
 
+| Transmissão | Recepção |
+|---|---|
+| ![Harmony 0.4.2 · VM 1](docs/evidence/client-0.png) | ![Harmony 0.4.2 · VM 8](docs/evidence/client-7.png) |
+
+[Harmony 0.4.2 · WebRTC · 8 VMs · 720p](docs/EXE-WAN-0.4.2.md) · [Screen relay tests](apps/desktop/src/lib/screen-relay.test.ts)
+
 [English overview](README.en.md) · [Fluxo de mídia](docs/P2P-CALLS.md) · [Medições](docs/EXE-WAN-0.4.2.md)
 
 ![Teste de voz e vídeo do Harmony 0.4.2 em oito máquinas virtuais](docs/evidence/exe-wan-0.4.2-20261115.png)
