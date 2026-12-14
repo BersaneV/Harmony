@@ -41,6 +41,16 @@ def main():
             "receiver", "average_fps", "average_received_fps", "dropped_frames",
             "measurement_seconds", "final_width", "final_height",
         )))
+        target = result.get("requested", {}).get("minimum_average_fps")
+        received, displayed = viewer.get("average_received_fps"), viewer.get("average_fps")
+        if all(isinstance(value, (float, int)) for value in (target, received, displayed)):
+            emit("display_margin", {
+                "receiver": viewer.get("receiver"),
+                "minimum_average_fps": target,
+                "display_margin_fps": round(displayed - target, 4),
+                "received_minus_displayed_fps": round(received - displayed, 4),
+                "met_display_threshold": displayed >= target,
+            })
     startup = result.get("startup") or {}
     if startup:
         startup_audio = [a for i in startup.get("intervals", []) for a in i.get("audio", [])]

@@ -27,6 +27,10 @@ jobs:
         with: {toolchain: "1.99.1", components: "rustfmt, clippy"}
       - run: cargo fmt --all --check
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Verify capacity reporting and resource sampling
+        run: |
+          bash -n scripts/run-capacity-profile.sh
+          python3 scripts/test_capacity_profile.py
       - name: Generate disposable embedded instance
         run: python3 scripts/configure.py --media-transport livekit
       - name: Validate parsed deployment mounts before compilation

@@ -1,5 +1,7 @@
 # Harmony
 
+[60-second walkthrough](docs/harmony-demo.mp4) · [CPU, memory and media profiles](docs/CAPACITY-PROFILES.md)
+
 | Sender | Viewer |
 |---|---|
 | ![Harmony 0.4.2 · VM 1](docs/evidence/client-0.png) | ![Harmony 0.4.2 · VM 8](docs/evidence/client-7.png) |

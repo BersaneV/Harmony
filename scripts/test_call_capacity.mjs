@@ -42,6 +42,9 @@ const seconds = Number(process.env.HARMONY_CAPACITY_SECONDS || 180);
 assert.ok(Number.isInteger(seconds) && seconds >= 120 && seconds <= 1800, 'HARMONY_CAPACITY_SECONDS must be 120..1800');
 const settlingSeconds = Number(process.env.HARMONY_CAPACITY_SETTLE_SECONDS || 0);
 assert.ok([0, 30].includes(settlingSeconds), 'HARMONY_CAPACITY_SETTLE_SECONDS must be 0 or 30');
+// Encoder budget per receiver. Does not shape the underlying network.
+const bitrateMbps = Number(process.env.HARMONY_CAPACITY_BITRATE_MBPS ?? 4);
+assert.ok([0.5, 1, 2, 4, 6, 8].includes(bitrateMbps), 'Unsupported screen bitrate in Mb/s');
 const height = Number(process.env.HARMONY_CAPACITY_HEIGHT || 720);
 const fps = Number(process.env.HARMONY_CAPACITY_FPS || 30);
 assert.ok([360, 720, 1080, 1440].includes(height), 'HARMONY_CAPACITY_HEIGHT must be 360, 720, 1080 or 1440');
@@ -106,7 +109,7 @@ const report = {
   microphone_frequencies_hz: frequencies, screen_audio_frequency_hz: screenFrequency,
   process_count_scope: 'Top-level launched Chrome browser processes; excludes their renderer/GPU/audio helper processes',
   start_concurrency: startConcurrency, setup_timeout_ms: 90_000, runtime_cdp_timeout_ms: 30_000,
-  requested: { seconds, settling_seconds: settlingSeconds, height, width, fps, minimum_average_fps: minimumFps, bitrate_per_viewer: 4_000_000,
+  requested: { seconds, settling_seconds: settlingSeconds, height, width, fps, minimum_average_fps: minimumFps, bitrate_per_viewer: bitrateMbps * 1_000_000,
     minimum_nonconcealed_audio_wall_ratio: 0.8, maximum_audio_concealment_ratio: 0.02, minimum_audio_rms: 0.03 },
   engine_root: engineRoot, checks: [], samples: [], intervals: [], moderation: [],
   not_verified: ['WAN / independent networks / NAT', 'physical Windows / WebView2', 'physical microphone, camera or system audio',
@@ -871,7 +874,7 @@ try {
   const channel = await request('POST', `/guilds/${guild.id}/channels`, { name: 'Eight generated peers', kind: 'voice' }, owner.access_token);
   const cfg = await request('GET', `/channels/${channel.id}/call`, undefined, owner.access_token);
   check(cfg.transport === 'p2p' && cfg.ice_servers.length === 0 && cfg.max_participants >= 8, 'Disposable room admits eight P2P clients without external STUN');
-  check(cfg.max_video_bitrate >= 4_000_000, 'Server permits the requested 4 Mb/s profile');
+  check(cfg.max_video_bitrate >= bitrateMbps * 1_000_000, `Server permits the requested ${bitrateMbps} Mb/s profile`);
   await request('POST', `/channels/${channel.id}/media-token`, {}, owner.access_token, [503]);
   check(true, 'LiveKit token endpoint remains disabled');
   const invite = await request('POST', `/guilds/${guild.id}/invites`, { max_uses: 7, expires_hours: 1 }, owner.access_token);
@@ -895,7 +898,7 @@ try {
   await until(async () => meshValid(await snapshots()), 'Eight identities form all 28 real RTC peer connections', 90_000);
   check((await snapshots()).every(s => Object.keys(s.localTracks).length === 0), 'Joining never starts a capture automatically');
   await all(browsers.map((_, i) => publishVoice(i)));
-  await browsers[0].client.run(`await qa.call.setScreenProfile({height:${height},fps:${fps},bitrate:4,content:'motion',audio:true});
+  await browsers[0].client.run(`await qa.call.setScreenProfile({height:${height},fps:${fps},bitrate:${bitrateMbps},content:'motion',audio:true});
     await qa.call.setTrack('screen',await qa.screen());await qa.call.setTrack('screen_audio',await qa.tone(${screenFrequency}));return true;`, true);
   const settled = settlingSeconds ? await settlingMeasurement() : null;
   await stableMeasurement(settled);

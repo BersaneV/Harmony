@@ -1,5 +1,7 @@
 # Harmony
 
+[Demonstração de 60 segundos](docs/harmony-demo.mp4) · [Perfis de CPU, memória, áudio e vídeo](docs/CAPACITY-PROFILES.md)
+
 | Transmissão | Recepção |
 |---|---|
 | ![Harmony 0.4.2 · VM 1](docs/evidence/client-0.png) | ![Harmony 0.4.2 · VM 8](docs/evidence/client-7.png) |

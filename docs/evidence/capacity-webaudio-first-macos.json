@@ -1,0 +1,133 @@
+{
+  "browser": "Chrome/158.0.8127.109",
+  "media": "webaudio-canvas",
+  "requested": {
+    "seconds": 120,
+    "settling_seconds": 30,
+    "height": 720,
+    "width": 1280,
+    "fps": 15,
+    "minimum_average_fps": 12,
+    "bitrate_per_viewer": 1000000,
+    "minimum_nonconcealed_audio_wall_ratio": 0.8,
+    "maximum_audio_concealment_ratio": 0.02,
+    "minimum_audio_rms": 0.03
+  },
+  "runs": [
+    {
+      "status": "FAIL",
+      "functional": "FAIL",
+      "quality": "PASS",
+      "moderation": "PASS",
+      "checks": 265,
+      "duration_s": 121.36,
+      "cap_mbps": 1.0,
+      "fps_range": [
+        14.635,
+        14.651
+      ],
+      "viewers": [
+        {
+          "receiver": 1,
+          "average_fps": 14.6345,
+          "average_received_fps": 14.6675,
+          "dropped_frames": 4,
+          "final_width": 1280,
+          "final_height": 720
+        },
+        {
+          "receiver": 2,
+          "average_fps": 14.6427,
+          "average_received_fps": 14.6674,
+          "dropped_frames": 3,
+          "final_width": 1280,
+          "final_height": 720
+        },
+        {
+          "receiver": 3,
+          "average_fps": 14.6427,
+          "average_received_fps": 14.6675,
+          "dropped_frames": 3,
+          "final_width": 1280,
+          "final_height": 720
+        },
+        {
+          "receiver": 4,
+          "average_fps": 14.651,
+          "average_received_fps": 14.6757,
+          "dropped_frames": 3,
+          "final_width": 1280,
+          "final_height": 720
+        },
+        {
+          "receiver": 5,
+          "average_fps": 14.6345,
+          "average_received_fps": 14.6757,
+          "dropped_frames": 5,
+          "final_width": 1280,
+          "final_height": 720
+        },
+        {
+          "receiver": 6,
+          "average_fps": 14.6427,
+          "average_received_fps": 14.6757,
+          "dropped_frames": 4,
+          "final_width": 1280,
+          "final_height": 720
+        },
+        {
+          "receiver": 7,
+          "average_fps": 14.6427,
+          "average_received_fps": 14.6756,
+          "dropped_frames": 4,
+          "final_width": 1280,
+          "final_height": 720
+        }
+      ],
+      "median_sender_rtp_mbps": 2.253,
+      "p95_sender_rtp_mbps": 2.291,
+      "p95_ice_rtt_ms": 2,
+      "frozen_intervals": 0,
+      "audio_failures": 96,
+      "total_audio_checks": 2520,
+      "failed_windows": [
+        60.42,
+        63.62,
+        78.74
+      ],
+      "min_sender_clock_ratio": 0.9203,
+      "final_inbound_loss_counter": 0,
+      "dropped_frames": 26,
+      "max_concealment_percent": 8.431,
+      "resources": {
+        "samples": 78,
+        "cpu_median": 211.0,
+        "cpu_peak": 379.1,
+        "rss_median_mib": 7384.6,
+        "rss_peak_mib": 10119.8
+      },
+      "simulated_uplinks": [
+        {
+          "uplink_mbps": 2,
+          "peak_queue_ms": 250.0,
+          "excess_percent": 11.029
+        },
+        {
+          "uplink_mbps": 5,
+          "peak_queue_ms": 0.0,
+          "excess_percent": 0.0
+        },
+        {
+          "uplink_mbps": 10,
+          "peak_queue_ms": 0.0,
+          "excess_percent": 0.0
+        },
+        {
+          "uplink_mbps": 25,
+          "peak_queue_ms": 0.0,
+          "excess_percent": 0.0
+        }
+      ]
+    }
+  ]
+}
